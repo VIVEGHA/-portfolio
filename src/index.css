@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Cinematic 3D portfolio design system. All colors HSL. */
+
+@layer base {
+  :root {
+    /* Deep space backdrop */
+    --background: 230 45% 4%;
+    --foreground: 210 40% 98%;
+
+    --card: 230 40% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 230 45% 6%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Neon cyan primary */
+    --primary: 187 100% 60%;
+    --primary-foreground: 230 45% 4%;
+
+    /* Neon purple secondary */
+    --secondary: 270 80% 65%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 230 30% 14%;
+    --muted-foreground: 215 20% 70%;
+
+    --accent: 187 100% 60%;
+    --accent-foreground: 230 45% 4%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 230 30% 18%;
+    --input: 230 30% 14%;
+    --ring: 187 100% 60%;
+
+    --radius: 0.875rem;
+
+    /* Custom tokens */
+    --navy: 230 60% 8%;
+    --navy-deep: 230 70% 5%;
+    --neon-cyan: 187 100% 60%;
+    --neon-purple: 270 80% 65%;
+    --neon-pink: 320 90% 65%;
+
+    --gradient-hero: linear-gradient(135deg, hsl(var(--neon-cyan) / 0.15), hsl(var(--neon-purple) / 0.15));
+    --gradient-text: linear-gradient(135deg, hsl(var(--neon-cyan)), hsl(var(--neon-purple)));
+    --gradient-glass: linear-gradient(135deg, hsl(230 50% 12% / 0.6), hsl(230 50% 8% / 0.4));
+
+    --shadow-glow: 0 0 40px hsl(var(--neon-cyan) / 0.35);
+    --shadow-glow-purple: 0 0 40px hsl(var(--neon-purple) / 0.35);
+    --shadow-card: 0 20px 60px -20px hsl(230 80% 2% / 0.8);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 230 45% 4%;
+    --foreground: 210 40% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply backdrop-blur-xl border border-white/10;
+    background: var(--gradient-glass);
+    box-shadow: var(--shadow-card);
+  }
+  .glass-strong {
+    @apply backdrop-blur-2xl border border-white/15;
+    background: linear-gradient(135deg, hsl(230 50% 14% / 0.75), hsl(230 50% 8% / 0.6));
+    box-shadow: var(--shadow-card);
+  }
+  .text-gradient {
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  .font-display {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    letter-spacing: -0.02em;
+  }
+  .glow-cyan {
+    box-shadow: var(--shadow-glow);
+  }
+  .glow-purple {
+    box-shadow: var(--shadow-glow-purple);
+  }
+}
+
+@layer utilities {
+  .scrollbar-hidden::-webkit-scrollbar { display: none; }
+  .scrollbar-hidden { scrollbar-width: none; }
+  .typing-caret::after {
+    content: '|';
+    @apply text-primary ml-1;
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+}
